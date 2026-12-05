@@ -1,0 +1,292 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   RECALLVISION GLOBAL THEME
+========================================= */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --danger: #ef4444;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #080d19;
+  --bg-header: rgba(8, 13, 25, 0.92);
+  --bg-card: #111827;
+  --bg-modal: #111c30;
+  --bg-input: #0d1525;
+  --bg-hover: #1e293b;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-color: #334155;
+  --border-subtle: rgba(148, 163, 184, 0.15);
+
+  --shadow-modal: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-app: #f5f7fb;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-card: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f5f9;
+
+  --text-primary: #172033;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-color: #dbe2ea;
+  --border-subtle: rgba(100, 116, 139, 0.18);
+
+  --shadow-modal: 0 25px 60px rgba(15, 23, 42, 0.16);
+}
+
+/* =========================================
+   RESET AND BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg-app);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+::selection {
+  background: #818cf8;
+  color: #080d19;
+}
+
+/* =========================================
+   REUSABLE THEME CLASSES
+========================================= */
+
+.rv-app {
+  min-height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rv-header {
+  background: var(--bg-header);
+  border-color: var(--border-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.rv-card,
+.rv-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.rv-modal {
+  background: var(--bg-modal);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-modal);
+}
+
+.rv-input {
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rv-input::placeholder {
+  color: var(--text-muted);
+}
+
+.rv-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+}
+
+.rv-heading {
+  color: var(--text-primary);
+}
+
+.rv-muted {
+  color: var(--text-secondary);
+}
+
+.rv-subtle {
+  color: var(--text-muted);
+}
+
+.rv-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.625rem;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rv-theme-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+
+.rv-border {
+  border-color: var(--border-color);
+}
+
+/* Native dropdown options */
+select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-color: var(--text-muted) var(--bg-app);
+}
+
+
+/* =========================================
+   RECALLVISION UPLOAD MODAL
+   Global dark/light theme support
+========================================= */
+
+.rv-upload-panel {
+  background: var(--bg-modal);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Main modal text */
+.rv-upload-panel .text-white,
+.rv-upload-panel .text-slate-100 {
+  color: var(--text-primary);
+}
+
+.rv-upload-panel .text-slate-300,
+.rv-upload-panel .text-slate-400 {
+  color: var(--text-secondary);
+}
+
+.rv-upload-panel .text-slate-500 {
+  color: var(--text-muted);
+}
+
+/* Inputs and text fields */
+.rv-upload-panel input:not([type="file"]) {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.rv-upload-panel input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.rv-upload-panel input:focus {
+  border-color: #818cf8;
+  outline: none;
+}
+
+/* Replace hardcoded dark/light surfaces */
+.rv-upload-panel [class*="bg-black/20"],
+.rv-upload-panel [class*="bg-black/15"],
+.rv-upload-panel [class*="bg-white/"] {
+  background-color: var(--bg-hover);
+}
+
+/* Modal borders */
+.rv-upload-panel [class*="border-white/10"] {
+  border-color: var(--border-subtle);
+}
+
+/* Hover surfaces */
+.rv-upload-panel [class*="hover:bg-white"]:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Modal close button */
+.rv-upload-panel button {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Upload drop zone */
+.rv-upload-panel .upload-drop-zone {
+  background: var(--bg-input);
+  border-color: var(--border-color);
+}
+
+/* Light theme contrast */
+:root[data-theme="light"] .rv-upload-panel {
+  color: #172033;
+}
+
+:root[data-theme="light"] .rv-upload-panel input {
+  color: #172033;
+}
+
+:root[data-theme="light"] .rv-upload-panel .text-indigo-200 {
+  color: #4338ca;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .rv-upload-panel {
+  color: #e2e8f0;
+}
+
+/* Modal backdrop */
+.rv-modal-backdrop {
+  background: rgb(0 0 0 / 65%);
+}
