@@ -1,0 +1,12 @@
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+torch
+torchvision
+Pillow
+numpy
+imagededup>=0.3.3
+ultralytics>=8.3.0
+ftfy
+regex
+git+https://github.com/openai/CLIP.git
